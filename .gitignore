@@ -1,0 +1,9 @@
+models/
+third_party/
+data/
+results/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
