@@ -64,14 +64,18 @@ ModelScope 1.34.0 / RTX 5060 8 GB / 603 GB 可用）与项目章程。
   JSON 适合程序读写与 diff。
 - **Alternatives considered**: 单一 JSON：可读性差；TOML：需额外依赖。
 
-## 7. 依赖策略：镜像自带只校验，项目额外才安装
+## 7. 依赖策略：已有版本优先，只补缺失核心依赖
 
 - **Decision**: `config/environment.yaml` 声明镜像必须提供的包及最低版本（torch、
-  modelscope、yaml、pytest、jsonschema）；不满足即失败并提示重建镜像。`requirements.lock`
-  非空时，创建 `.venv --system-site-packages` 并用哈希锁安装（`pip install --require-hashes`）。
-- **Rationale**: 镜像已由 digest 固定，重复安装会引入不可控升级；额外依赖走隔离 venv，
-  不污染容器全局环境，仍满足"锁定版本"。
-- **Alternatives considered**: 每次 `pip install -U`：破坏可复现性，明确拒绝。
+  modelscope、yaml、pytest、jsonschema）；不满足即失败并提示重建镜像。镜像已提供的包
+  一律不重装、不升级。仅 `einops` 与 `flashinfer-python` 两个缺失的核心依赖通过
+  `.venv --system-site-packages` + `requirements.lock` 安装（`pip install --require-hashes`）。
+  `benchmark` 与 `vis` 可选依赖不在本次范围。
+- **Rationale**: 镜像已由 digest 固定，覆盖 torch 等大包，重装既慢又可能引入不可控升级；
+  只补缺失项满足"环境就绪"且符合最小依赖原则（章程 V）。
+- **Alternatives considered**:
+  - 每次 `pip install -U`：破坏可复现性，明确拒绝。
+  - 安装全部 `[benchmark]`/`[vis]`：体积大、编译风险高，当前无使用方，YAGNI。
 
 ## 8. 离线行为
 
@@ -117,10 +121,23 @@ ModelScope 1.34.0 / RTX 5060 8 GB / 603 GB 可用）与项目章程。
 - **Rationale**: 真实模型下载不适合作为 CI 门禁；用 shim 保证流程可测且快，另设手动冒烟。
 - **Alternatives considered**: 只做真实端到端测试：慢、依赖网络、无法覆盖故障分支。
 
-## 14. 资产具体标识
+## 14. 资产具体标识（已登记）
 
-- **Decision**: 上游仓库地址、ModelScope 模型 ID、数据集 ID 不写死在代码中，只存在于
-  `assets/inventory.yaml`；实现阶段填入，未填写（`revision: pending`）时 `prepare` 在第
-  一步即失败并列出待填条目。
-- **Rationale**: 规格明确将资产标识留待规划/实现登记；机制与验收标准不依赖具体 ID。
-- **Alternatives considered**: 在代码内硬编码：违反原则 V，且无法替换测试资产。
+- **Decision**: 代码 `https://github.com/Robbyant/lingbot-map-v2` @
+  `078b54485830c74ab1d3797667073e3e8353f3b9`；模型 ModelScope
+  `Robbyant/lingbot-map-v2` @ `984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d`
+  （10 个文件，4.63 GB；`model_weights.pt` 的 SHA-256 见上游 `SHA256SUMS`）；本次不涉及数据集。
+  标识只存在于 `assets/inventory.yaml`，不写死在代码中。
+- **Rationale**: 均为不可变提交号；ModelScope 的 `revision` 参数可解析提交哈希（实测返回 200）。
+- **Alternatives considered**: 使用 `main`/`master` 分支名：可漂移，违反 FR-017。
+
+## 15. 本地模型缓存导入
+
+- **Decision**: 宿主机 `~/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2`（4.4 GB，
+  `sha256sum -c SHA256SUMS` 实测通过）由 `scripts/bootstrap.sh` 在 `docker exec` 前检查；
+  若目标目录缺失则先做磁盘预检，再 `cp -a` 到项目挂载目录 `models/Robbyant/lingbot-map-v2/`。
+  缓存不存在时退回容器内 ModelScope 下载。复制完成后统一按 `SHA256SUMS` 复核。
+- **Rationale**: 该路径未挂载进容器；复制避免重启容器，模型落在规划的宿主机挂载目录，
+  满足 FR-005 与澄清结论。
+- **Alternatives considered**: 重启容器增加挂载（中断开发环境、依赖原启动参数）；
+  硬链接（共享 inode，语义隐晦）；容器内重复下载（浪费 4.4 GB 流量）。

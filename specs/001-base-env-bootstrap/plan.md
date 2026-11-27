@@ -23,8 +23,8 @@ revision；完整性用目录树摘要 + 锁定文件保证；不引入新的宿
 **Language/Version**: Python 3.11.14（容器 `/opt/conda`，镜像自带）；Bash 5.x（入口脚本）
 
 **Primary Dependencies**: ModelScope CLI/SDK 1.34.0、PyTorch 2.9.1+cu128、PyYAML、pytest
-（均为镜像自带，仅校验版本）；项目额外依赖经 `.venv`（`--system-site-packages`）按带哈希
-锁文件安装，初始为空
+（镜像自带，只校验不重装）；缺失的 `einops`、`flashinfer-python` 经 `.venv`
+（`--system-site-packages`）按锁文件安装，不安装 `benchmark`/`vis` 可选依赖
 
 **Storage**: 文件系统。模型 `models/`、代码 `third_party/`、数据 `data/`、运行清单
 `results/environment/<run-id>/`、锁定 `assets/inventory.lock.json`（均除锁定文件外不入库）
@@ -44,8 +44,9 @@ GPU NVIDIA RTX 5060（8151 MiB，驱动 580.119.02）；磁盘可用约 603 GB
 **Constraints**: 缓存就绪后必须断网可重复；宿主机不得安装项目依赖；容器身份不匹配时
 在下载前失败；GPU 显存 8 GB 对模型体量构成约束，需在资产清单登记体积并在预检中核算
 
-**Scale/Scope**: 1 个上游代码仓库 + N 个模型资产（具体 ModelScope ID 在实现时登记）
-+ 1 个黄金数据集；单容器、单用户、顺序执行
+**Scale/Scope**: 1 个上游代码仓库（GitHub `Robbyant/lingbot-map-v2` @ `078b5448…`）+
+1 个模型资产（ModelScope `Robbyant/lingbot-map-v2` @ `984dcffb…`，约 4.4 GB）+ 0 个数据集；
+单容器、单用户、顺序执行
 
 ## Constitution Check
 

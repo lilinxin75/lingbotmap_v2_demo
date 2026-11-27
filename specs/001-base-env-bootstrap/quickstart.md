@@ -12,6 +12,7 @@
 | 挂载 | 宿主 `~/workspace` → 容器 `/home/dev/workspace` | `docker exec ... ls /home/dev/workspace/lingbot_demo` |
 | GPU | 容器内可见 RTX 5060、驱动 580.x | `docker exec ... nvidia-smi` |
 | 磁盘 | 项目所在文件系统可用空间 ≥ 模型总量 + 20% | `df -h` |
+| 本地模型缓存（可选） | 宿主机 `~/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2`（存在则由入口复制到 `models/`，不存在则容器内下载） | `sha256sum -c SHA256SUMS` |
 | 网络（首次） | 可达 ModelScope 与内部 Git 源 | 由预检自动判断 |
 | 凭证（如需要） | `MODELSCOPE_API_TOKEN`；内部 Git 用已挂载 `~/.ssh` | 由预检提示缺失项 |
 
