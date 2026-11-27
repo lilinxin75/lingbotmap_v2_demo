@@ -1,0 +1,34 @@
+schema_version: "1"
+
+container:
+  name: cuda12_8_torch_2_9_1_core_dev
+  image: registry.gitlab.ultirobotics.com/docker/ros2/2.9.1_cuda12.8_cudnn9:260209
+  workspace: /home/dev/workspace/lingbot_demo
+
+paths:
+  models: models
+  third_party: third_party
+  data: data
+  results: results
+  venv: .venv
+
+required_packages:
+  - name: torch
+    min_version: "2.8"
+  - name: modelscope
+    min_version: "1.30"
+  - name: yaml
+    min_version: "6.0"
+  - name: pytest
+    min_version: "7.0"
+  - name: jsonschema
+    min_version: "4.0"
+
+resources:
+  min_free_disk_gb: 8
+  min_gpu_memory_mb: 4096
+
+network:
+  required_hosts:
+    - github.com
+    - modelscope.cn

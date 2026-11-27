@@ -1,0 +1,31 @@
+schema_version: "1"
+
+defaults:
+  model_source: modelscope
+
+assets:
+  - id: lingbot-map-code
+    kind: code
+    name: LingBot Map V2 inference code
+    source:
+      type: git
+      location: https://github.com/Robbyant/lingbot-map-v2
+      revision: 078b54485830c74ab1d3797667073e3e8353f3b9
+    target: third_party/lingbot-map-v2
+    license: CC-BY-NC-4.0
+    size_hint_gb: 0.05
+
+  - id: lingbot-map-v2-base-streaming
+    kind: model
+    name: LingBot-Map 2.0 Base Streaming weights
+    source:
+      type: modelscope
+      location: Robbyant/lingbot-map-v2
+      revision: 984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d
+    target: models/Robbyant/lingbot-map-v2
+    checksum:
+      algo: sha256
+      value: d3ae62a09d3caaeb0947c4372f6fb23a4c0e85304867fa9702948ba030310e27
+    license: CC-BY-NC-4.0
+    size_hint_gb: 4.63
+    min_gpu_memory_mb: 4096

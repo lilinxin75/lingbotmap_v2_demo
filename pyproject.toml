@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lingbot-env"
+version = "0.1.0"
+description = "Reproducible environment bootstrap for LingBot Map V2 tests"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+lingbot-env = "lingbot_env.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lingbot_env = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

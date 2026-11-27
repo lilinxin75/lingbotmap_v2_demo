@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lingbot.local/contracts/inventory.schema.json",
+  "title": "AssetInventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "defaults", "assets"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_source"],
+      "properties": {
+        "model_source": { "const": "modelscope" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "name", "source", "target", "license"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 64
+        },
+        "kind": { "enum": ["code", "model", "dataset", "other"] },
+        "name": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/source" },
+        "target": { "type": "string", "pattern": "^(models|third_party|data)/[A-Za-z0-9._/-]+$" },
+        "checksum": { "$ref": "#/$defs/checksum" },
+        "license": { "type": "string", "minLength": 1 },
+        "size_hint_gb": { "type": "number", "minimum": 0 },
+        "min_gpu_memory_mb": { "type": "integer", "minimum": 0 },
+        "exception_reason": { "type": "string", "minLength": 1 },
+        "optional": { "type": "boolean", "default": false }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["model", "dataset"] } },
+            "required": ["kind"]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "source": {
+                    "properties": { "type": { "const": "modelscope" } }
+                  }
+                }
+              },
+              { "required": ["exception_reason"] }
+            ]
+          }
+        },
+        {
+          "if": { "required": ["exception_reason"] },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": { "type": { "enum": ["git", "url"] } }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "location", "revision"],
+      "properties": {
+        "type": { "enum": ["git", "modelscope", "url"] },
+        "location": { "type": "string", "minLength": 1 },
+        "revision": {
+          "type": "string",
+          "pattern": "^(pending|[A-Za-z0-9._/:@-]{1,128})$"
+        },
+        "subset": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "checksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algo", "value"],
+      "properties": {
+        "algo": { "const": "sha256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

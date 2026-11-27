@@ -25,14 +25,14 @@
 
 **Purpose**: 项目初始化与基础结构。先建目录，其余文件可并行编写。
 
-- [ ] T001 建立项目目录结构（`src/lingbot_env/`、`scripts/`、`config/`、`assets/`、`docs/`、`tests/{unit,integration,contract}/`）并完善根 `.gitignore`（忽略 `models/`、`third_party/`、`data/`、`results/`、`.venv/`）
-- [ ] T002 [P] 创建 `config/environment.yaml`：容器名 `cuda12_8_torch_2_9_1_core_dev`、镜像引用、路径与资源阈值，字段遵循 `data-model.md` 的 `EnvironmentConfig.container.name`、`EnvironmentConfig.container.image`、`EnvironmentConfig.container.workspace`、`EnvironmentConfig.paths.models`、`EnvironmentConfig.paths.third_party`、`EnvironmentConfig.paths.data`、`EnvironmentConfig.paths.results`、`EnvironmentConfig.paths.venv`、`EnvironmentConfig.required_packages`、`EnvironmentConfig.resources.min_free_disk_gb`、`EnvironmentConfig.resources.min_gpu_memory_mb`、`EnvironmentConfig.network.required_hosts`
-- [ ] T003 [P] 创建 `assets/inventory.yaml`，登记两条资产：代码 `https://github.com/Robbyant/lingbot-map-v2` @ `078b54485830c74ab1d3797667073e3e8353f3b9` → `third_party/lingbot-map-v2`；模型 `Robbyant/lingbot-map-v2` @ `984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d` → `models/Robbyant/lingbot-map-v2`，含上游 SHA-256 `d3ae62a09d3caaeb0947c4372f6fb23a4c0e85304867fa9702948ba030310e27`；字段遵循 `data-model.md` 的 `AssetInventory.assets`、`AssetEntry.source.type`、`AssetEntry.source.location`、`AssetEntry.source.revision`、`AssetEntry.target`、`AssetEntry.checksum`、`AssetEntry.license`、`AssetEntry.size_hint_gb`、`AssetEntry.min_gpu_memory_mb`、`AssetEntry.exception_reason`
-- [ ] T004 [P] 创建 `docs/models.md`，记录代码与模型的来源、不可变版本、许可证（CC BY-NC 4.0、DINOv3、FAIR Noncommercial Research License）与非商用提示
-- [ ] T005 [P] 创建 `requirements.lock`，固定 `einops==0.8.2`、`flashinfer-python==0.7.6` 及解析出的传递依赖版本，仅用于补齐缺失核心依赖
-- [ ] T006 [P] 创建 `pyproject.toml`（`src` 布局、包名 `lingbot_env`、无新增运行时依赖）与 `src/lingbot_env/__init__.py`
-- [ ] T007 [P] 将 `specs/001-base-env-bootstrap/contracts/inventory.schema.json` 与 `manifest.schema.json` 复制到 `src/lingbot_env/schemas/`，作为运行时校验依据
-- [ ] T008 [P] 创建 `README.md` 骨架：环境基线表、一条命令的快速开始、产物路径
+- [x] T001 建立项目目录结构（`src/lingbot_env/`、`scripts/`、`config/`、`assets/`、`docs/`、`tests/{unit,integration,contract}/`）并完善根 `.gitignore`（忽略 `models/`、`third_party/`、`data/`、`results/`、`.venv/`）
+- [x] T002 [P] 创建 `config/environment.yaml`：容器名 `cuda12_8_torch_2_9_1_core_dev`、镜像引用、路径与资源阈值，字段遵循 `data-model.md` 的 `EnvironmentConfig.container.name`、`EnvironmentConfig.container.image`、`EnvironmentConfig.container.workspace`、`EnvironmentConfig.paths.models`、`EnvironmentConfig.paths.third_party`、`EnvironmentConfig.paths.data`、`EnvironmentConfig.paths.results`、`EnvironmentConfig.paths.venv`、`EnvironmentConfig.required_packages`、`EnvironmentConfig.resources.min_free_disk_gb`、`EnvironmentConfig.resources.min_gpu_memory_mb`、`EnvironmentConfig.network.required_hosts`
+- [x] T003 [P] 创建 `assets/inventory.yaml`，登记两条资产：代码 `https://github.com/Robbyant/lingbot-map-v2` @ `078b54485830c74ab1d3797667073e3e8353f3b9` → `third_party/lingbot-map-v2`；模型 `Robbyant/lingbot-map-v2` @ `984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d` → `models/Robbyant/lingbot-map-v2`，含上游 SHA-256 `d3ae62a09d3caaeb0947c4372f6fb23a4c0e85304867fa9702948ba030310e27`；字段遵循 `data-model.md` 的 `AssetInventory.assets`、`AssetEntry.source.type`、`AssetEntry.source.location`、`AssetEntry.source.revision`、`AssetEntry.target`、`AssetEntry.checksum`、`AssetEntry.license`、`AssetEntry.size_hint_gb`、`AssetEntry.min_gpu_memory_mb`、`AssetEntry.exception_reason`
+- [x] T004 [P] 创建 `docs/models.md`，记录代码与模型的来源、不可变版本、许可证（CC BY-NC 4.0、DINOv3、FAIR Noncommercial Research License）与非商用提示
+- [x] T005 [P] 创建 `requirements.lock`，固定 `einops==0.8.2`、`flashinfer-python==0.7.6` 及解析出的传递依赖版本，仅用于补齐缺失核心依赖
+- [x] T006 [P] 创建 `pyproject.toml`（`src` 布局、包名 `lingbot_env`、无新增运行时依赖）与 `src/lingbot_env/__init__.py`
+- [x] T007 [P] 将 `specs/001-base-env-bootstrap/contracts/inventory.schema.json` 与 `manifest.schema.json` 复制到 `src/lingbot_env/schemas/`，作为运行时校验依据
+- [x] T008 [P] 创建 `README.md` 骨架：环境基线表、一条命令的快速开始、产物路径
 
 **Checkpoint**: 目录与声明文件就绪，可开始基础组件实现。
 
@@ -42,16 +42,16 @@
 
 **Purpose**: 所有用户故事共享的类型、校验、序列化与入口骨架。**完成前不得开始故事实现。**
 
-- [ ] T009 实现 CLI 骨架与子命令路由（`prepare`/`verify`/`status`/`refresh-lock`）、退出码 0/1/2，见 `contracts/cli.md`，文件 `src/lingbot_env/cli.py` 与 `src/lingbot_env/__main__.py`
-- [ ] T010 实现配置加载与校验 `src/lingbot_env/config.py`（`EnvironmentConfig` 全部字段；路径必须位于 workspace 之下、镜像不得为 `latest`）
-- [ ] T011 实现清单加载与 JSON Schema 校验 `src/lingbot_env/inventory.py`（`AssetInventory.assets`、`AssetEntry.id` 正则、`AssetEntry.kind`、`AssetEntry.name`、`AssetEntry.target` 前缀、`AssetEntry.source.revision` 非 `pending`、`AssetEntry.exception_reason` 条件必填、`AssetEntry.optional`、`AssetEntry.checksum.value` 64 位十六进制）
-- [ ] T012 实现目录树摘要 `src/lingbot_env/integrity.py`（按相对路径排序，对 `sha256(path)+sha256(file)` 再哈希，输出 `sha256:` 前缀，对应 `LockedAsset.tree_digest`）
-- [ ] T013 实现统一序列化与脱敏出口 `src/lingbot_env/report.py`（`data-model.md §8`：令牌/密钥环境变量值替换为 `***`，剥离 URL 凭据段）
-- [ ] T014 实现运行目录与 manifest 骨架 `src/lingbot_env/manifest.py`（`EnvManifest.run_id` 格式 `^[0-9]{8}T[0-9]{6}-[a-z0-9]{4}$`、`EnvManifest.started_at`/`finished_at`、`EnvManifest.mode`、`EnvManifest.result`）
-- [ ] T015 实现 `flock` 非阻塞并发保护 `src/lingbot_env/locking.py`（锁文件 `results/environment/.bootstrap.lock`）
-- [ ] T016 实现宿主入口 `scripts/bootstrap.sh`：解析子命令与选项、`docker inspect` 核验、`docker exec` 执行、容器内直接运行的分支
-- [ ] T017 实现统一错误对象 `src/lingbot_env/errors.py`（`EnvManifest.failure` 的 `step`/`expected`/`actual`/`remediation`）
-- [ ] T018 编写基础组件单元测试 `tests/unit/test_config.py`、`tests/unit/test_inventory.py`、`tests/unit/test_integrity.py`、`tests/unit/test_redaction.py`，先失败后实现
+- [x] T009 实现 CLI 骨架与子命令路由（`prepare`/`verify`/`status`/`refresh-lock`）、退出码 0/1/2，见 `contracts/cli.md`，文件 `src/lingbot_env/cli.py` 与 `src/lingbot_env/__main__.py`
+- [x] T010 实现配置加载与校验 `src/lingbot_env/config.py`（`EnvironmentConfig` 全部字段；路径必须位于 workspace 之下、镜像不得为 `latest`）
+- [x] T011 实现清单加载与 JSON Schema 校验 `src/lingbot_env/inventory.py`（`AssetInventory.assets`、`AssetEntry.id` 正则、`AssetEntry.kind`、`AssetEntry.name`、`AssetEntry.target` 前缀、`AssetEntry.source.revision` 非 `pending`、`AssetEntry.exception_reason` 条件必填、`AssetEntry.optional`、`AssetEntry.checksum.value` 64 位十六进制）
+- [x] T012 实现目录树摘要 `src/lingbot_env/integrity.py`（按相对路径排序，对 `sha256(path)+sha256(file)` 再哈希，输出 `sha256:` 前缀，对应 `LockedAsset.tree_digest`）
+- [x] T013 实现统一序列化与脱敏出口 `src/lingbot_env/report.py`（`data-model.md §8`：令牌/密钥环境变量值替换为 `***`，剥离 URL 凭据段）
+- [x] T014 实现运行目录与 manifest 骨架 `src/lingbot_env/manifest.py`（`EnvManifest.run_id` 格式 `^[0-9]{8}T[0-9]{6}-[a-z0-9]{4}$`、`EnvManifest.started_at`/`finished_at`、`EnvManifest.mode`、`EnvManifest.result`）
+- [x] T015 实现 `flock` 非阻塞并发保护 `src/lingbot_env/locking.py`（锁文件 `results/environment/.bootstrap.lock`）
+- [x] T016 实现宿主入口 `scripts/bootstrap.sh`：解析子命令与选项、`docker inspect` 核验、`docker exec` 执行、容器内直接运行的分支
+- [x] T017 实现统一错误对象 `src/lingbot_env/errors.py`（`EnvManifest.failure` 的 `step`/`expected`/`actual`/`remediation`）
+- [x] T018 编写基础组件单元测试 `tests/unit/test_config.py`、`tests/unit/test_inventory.py`、`tests/unit/test_integrity.py`、`tests/unit/test_redaction.py`，先失败后实现
 
 **Checkpoint**: 基础组件可用，三个用户故事可并行开发。
 
@@ -65,23 +65,23 @@
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T019 [P] [US1] 集成测试：首次准备成功路径（伪造 `file://` 资产源与假 `modelscope` 命令）`tests/integration/test_prepare_first_run.py`
-- [ ] T020 [P] [US1] 单元测试：容器名/镜像不匹配时在任何下载前失败，`tests/unit/test_identity.py`
-- [ ] T021 [P] [US1] 单元测试：预检覆盖 GPU、磁盘、挂载可写、依赖存在、主机可达，`tests/unit/test_preflight.py`
+- [x] T019 [P] [US1] 集成测试：首次准备成功路径（伪造 `file://` 资产源与假 `modelscope` 命令）`tests/integration/test_prepare_first_run.py`
+- [x] T020 [P] [US1] 单元测试：容器名/镜像不匹配时在任何下载前失败，`tests/unit/test_identity.py`
+- [x] T021 [P] [US1] 单元测试：预检覆盖 GPU、磁盘、挂载可写、依赖存在、主机可达，`tests/unit/test_preflight.py`
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] 实现身份核验 `src/lingbot_env/identity.py`：经 docker socket 校验 `EnvironmentConfig.container.name` 与 `EnvironmentConfig.container.image`，记录 `EnvManifest.container.image_digest`；socket 不可用时失败关闭
-- [ ] T023 [US1] 实现资源预检 `src/lingbot_env/preflight.py`：GPU 可用与 `EnvironmentConfig.resources.min_gpu_memory_mb`、磁盘 `EnvironmentConfig.resources.min_free_disk_gb`、`EnvironmentConfig.paths.*` 可写、`EnvironmentConfig.required_packages` 可导入、`EnvironmentConfig.network.required_hosts` 可达；失败输出 `ReadinessCheck.remediation`
-- [ ] T024 [US1] 实现本地模型缓存导入 `src/lingbot_env/import_cache.py` 与 `scripts/bootstrap.sh` 调用：宿主机 `~/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2` 存在且 `AssetEntry.target` 缺失时先查磁盘再 `cp -a`，不覆盖已有完整目录
-- [ ] T025 [US1] 实现代码获取 `src/lingbot_env/fetch.py`：`git clone` + `git fetch` + `checkout --detach`，校验 `git rev-parse HEAD` 等于 `AssetEntry.source.revision`；检测并拒绝 Git LFS 指针文件
-- [ ] T026 [US1] 实现模型获取 `src/lingbot_env/fetch.py`：`modelscope download --model <AssetEntry.source.location> --revision <AssetEntry.source.revision> --local_dir <AssetEntry.target>`，支持 `AssetEntry.source.subset` 的 `--include`
-- [ ] T027 [US1] 实现上游校验 `src/lingbot_env/integrity.py`：按 `AssetEntry.checksum` 与资产内 `SHA256SUMS` 双重校验 `model_weights.pt`，失败即判未就绪
-- [ ] T028 [US1] 实现依赖补装 `src/lingbot_env/packaging.py`：创建 `.venv --system-site-packages`（`EnvironmentConfig.paths.venv`），仅在缺失时按 `requirements.lock` 安装，绝不重装或升级镜像已有包
-- [ ] T029 [US1] 实现就绪检查 `src/lingbot_env/readiness.py`：`import lingbot_map2`、`import einops`、`import flashinfer`、`torch.cuda.is_available()`、模型 `SHA256SUMS` 校验、挂载目录可写；输出 `ReadinessCheck.id`/`description`/`status`/`expected`/`actual`/`remediation`
-- [ ] T030 [US1] 实现 `prepare` 编排 `src/lingbot_env/pipeline.py` 并接入 `src/lingbot_env/cli.py`：身份 → 预检 → 缓存导入/获取 → 依赖 → 完整性 → 就绪，失败即终止并生成 `EnvManifest.failure`
-- [ ] T031 [US1] 生成首次运行的 manifest 与人类可读输出 `src/lingbot_env/manifest.py`、`src/lingbot_env/report.py`（`EnvManifest.result`、`EnvManifest.duration_seconds`）
-- [ ] T032 [US1] 运行 `tests/integration/test_prepare_first_run.py` 与 quickstart 场景 A，修复至通过
+- [x] T022 [US1] 实现身份核验 `src/lingbot_env/identity.py`：经 docker socket 校验 `EnvironmentConfig.container.name` 与 `EnvironmentConfig.container.image`，记录 `EnvManifest.container.image_digest`；socket 不可用时失败关闭
+- [x] T023 [US1] 实现资源预检 `src/lingbot_env/preflight.py`：GPU 可用与 `EnvironmentConfig.resources.min_gpu_memory_mb`、磁盘 `EnvironmentConfig.resources.min_free_disk_gb`、`EnvironmentConfig.paths.*` 可写、`EnvironmentConfig.required_packages` 可导入、`EnvironmentConfig.network.required_hosts` 可达；失败输出 `ReadinessCheck.remediation`
+- [x] T024 [US1] 实现本地模型缓存导入 `src/lingbot_env/import_cache.py` 与 `scripts/bootstrap.sh` 调用：宿主机 `~/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2` 存在且 `AssetEntry.target` 缺失时先查磁盘再 `cp -a`，不覆盖已有完整目录
+- [x] T025 [US1] 实现代码获取 `src/lingbot_env/fetch.py`：`git clone` + `git fetch` + `checkout --detach`，校验 `git rev-parse HEAD` 等于 `AssetEntry.source.revision`；检测并拒绝 Git LFS 指针文件
+- [x] T026 [US1] 实现模型获取 `src/lingbot_env/fetch.py`：`modelscope download --model <AssetEntry.source.location> --revision <AssetEntry.source.revision> --local_dir <AssetEntry.target>`，支持 `AssetEntry.source.subset` 的 `--include`
+- [x] T027 [US1] 实现上游校验 `src/lingbot_env/integrity.py`：按 `AssetEntry.checksum` 与资产内 `SHA256SUMS` 双重校验 `model_weights.pt`，失败即判未就绪
+- [x] T028 [US1] 实现依赖补装 `src/lingbot_env/packaging.py`：创建 `.venv --system-site-packages`（`EnvironmentConfig.paths.venv`），仅在缺失时按 `requirements.lock` 安装，绝不重装或升级镜像已有包
+- [x] T029 [US1] 实现就绪检查 `src/lingbot_env/readiness.py`：`import lingbot_map2`、`import einops`、`import flashinfer`、`torch.cuda.is_available()`、模型 `SHA256SUMS` 校验、挂载目录可写；输出 `ReadinessCheck.id`/`description`/`status`/`expected`/`actual`/`remediation`
+- [x] T030 [US1] 实现 `prepare` 编排 `src/lingbot_env/pipeline.py` 并接入 `src/lingbot_env/cli.py`：身份 → 预检 → 缓存导入/获取 → 依赖 → 完整性 → 就绪，失败即终止并生成 `EnvManifest.failure`
+- [x] T031 [US1] 生成首次运行的 manifest 与人类可读输出 `src/lingbot_env/manifest.py`、`src/lingbot_env/report.py`（`EnvManifest.result`、`EnvManifest.duration_seconds`）
+- [x] T032 [US1] 运行 `tests/integration/test_prepare_first_run.py` 与 quickstart 场景 A，修复至通过
 
 **Checkpoint**: US1 独立可用，即 MVP。
 
@@ -95,18 +95,18 @@
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T033 [P] [US2] 集成测试：二次运行识别全部已验证资产、不发起下载，`tests/integration/test_prepare_rerun.py`
-- [ ] T034 [P] [US2] 集成测试：`--offline` 通过；缺失资产时退出码 1 并在 `failure.remediation` 指出资产，`tests/integration/test_offline.py`
-- [ ] T035 [P] [US2] 单元测试：锁文件读写、`refresh-lock` 仅重算指定资产，`tests/unit/test_lock.py`
+- [x] T033 [P] [US2] 集成测试：二次运行识别全部已验证资产、不发起下载，`tests/integration/test_prepare_rerun.py`
+- [x] T034 [P] [US2] 集成测试：`--offline` 通过；缺失资产时退出码 1 并在 `failure.remediation` 指出资产，`tests/integration/test_offline.py`
+- [x] T035 [P] [US2] 单元测试：锁文件读写、`refresh-lock` 仅重算指定资产，`tests/unit/test_lock.py`
 
 ### Implementation for User Story 2
 
-- [ ] T036 [US2] 实现锁文件读写 `src/lingbot_env/integrity.py`：`LockFile.generated_at`、`LockFile.container.image_digest`、`LockFile.entries` 与 `LockedAsset.source_type`、`LockedAsset.resolved_revision`、`LockedAsset.tree_digest`、`LockedAsset.file_count`、`LockedAsset.total_bytes`、`LockedAsset.fetched_at`
-- [ ] T037 [US2] 实现幂等判定 `src/lingbot_env/pipeline.py`：逐资产比较 `LockedAsset.tree_digest` 与 `AssetEntry.source.revision`，已验证者跳过获取；仅对不一致项重新获取
-- [ ] T038 [US2] 实现 `refresh-lock` 子命令 `src/lingbot_env/integrity.py`、`src/lingbot_env/cli.py`：显式重算并写回锁文件，`prepare` 永不改写锁文件
-- [ ] T039 [US2] 实现 `--offline` 行为 `src/lingbot_env/fetch.py`、`src/lingbot_env/pipeline.py`：跳过所有网络动作，缺失或摘要不符时失败并列出待联网条目
-- [ ] T040 [US2] 实现续传与原子写入 `src/lingbot_env/fetch.py`：下载到临时目录，校验通过后原子重命名；不完整资产标记为未就绪并在下次重取
-- [ ] T041 [US2] 将并发保护接入 `prepare`/`refresh-lock` `src/lingbot_env/pipeline.py`：已有实例运行时立即失败并提示
+- [x] T036 [US2] 实现锁文件读写 `src/lingbot_env/integrity.py`：`LockFile.generated_at`、`LockFile.container.image_digest`、`LockFile.entries` 与 `LockedAsset.source_type`、`LockedAsset.resolved_revision`、`LockedAsset.tree_digest`、`LockedAsset.file_count`、`LockedAsset.total_bytes`、`LockedAsset.fetched_at`
+- [x] T037 [US2] 实现幂等判定 `src/lingbot_env/pipeline.py`：逐资产比较 `LockedAsset.tree_digest` 与 `AssetEntry.source.revision`，已验证者跳过获取；仅对不一致项重新获取
+- [x] T038 [US2] 实现 `refresh-lock` 子命令 `src/lingbot_env/integrity.py`、`src/lingbot_env/cli.py`：显式重算并写回锁文件，`prepare` 永不改写锁文件
+- [x] T039 [US2] 实现 `--offline` 行为 `src/lingbot_env/fetch.py`、`src/lingbot_env/pipeline.py`：跳过所有网络动作，缺失或摘要不符时失败并列出待联网条目
+- [x] T040 [US2] 实现续传与原子写入 `src/lingbot_env/fetch.py`：下载到临时目录，校验通过后原子重命名；不完整资产标记为未就绪并在下次重取
+- [x] T041 [US2] 将并发保护接入 `prepare`/`refresh-lock` `src/lingbot_env/pipeline.py`：已有实例运行时立即失败并提示
 
 **Checkpoint**: US1 与 US2 均独立通过。
 
@@ -120,17 +120,17 @@
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T042 [P] [US3] 契约测试：manifest 通过 `src/lingbot_env/schemas/manifest.schema.json` 校验，`tests/contract/test_manifest_schema.py`
-- [ ] T043 [P] [US3] 集成测试：替换/损坏资产后 `verify` 失败并指明资产，`tests/integration/test_tamper_detection.py`
-- [ ] T044 [P] [US3] 单元测试：令牌、URL 凭据在 manifest、日志与 `--json` 输出中均被脱敏，`tests/unit/test_output_redaction.py`
+- [x] T042 [P] [US3] 契约测试：manifest 通过 `src/lingbot_env/schemas/manifest.schema.json` 校验，`tests/contract/test_manifest_schema.py`
+- [x] T043 [P] [US3] 集成测试：替换/损坏资产后 `verify` 失败并指明资产，`tests/integration/test_tamper_detection.py`
+- [x] T044 [P] [US3] 单元测试：令牌、URL 凭据在 manifest、日志与 `--json` 输出中均被脱敏，`tests/unit/test_output_redaction.py`
 
 ### Implementation for User Story 3
 
-- [ ] T045 [US3] 补全 manifest `src/lingbot_env/manifest.py`：`EnvManifest.container`（含 `EnvManifest.container.image_digest`）、`EnvManifest.packages`、`EnvManifest.assets`、`EnvManifest.gpu`、`EnvManifest.checks`、`EnvManifest.duration_seconds` 全部必填字段
-- [ ] T046 [US3] 实现 `status` 子命令 `src/lingbot_env/status.py`：读取最近一次 manifest，输出摘要；无记录时退出码 1
-- [ ] T047 [US3] 在清单中记录资产许可证 `src/lingbot_env/manifest.py`：标注 CC BY-NC 4.0 与 DINOv3/FAIR 非商用组件（FR-018）
-- [ ] T048 [US3] 在 `verify` 中实现替换检测 `src/lingbot_env/readiness.py`：资产树摘要与 `LockedAsset.tree_digest` 不一致时输出失败项与 `ReadinessCheck.remediation`
-- [ ] T049 [US3] 运行 `tests/contract/test_manifest_schema.py`、`tests/integration/test_tamper_detection.py` 与 quickstart 场景 C/E，修复至通过
+- [x] T045 [US3] 补全 manifest `src/lingbot_env/manifest.py`：`EnvManifest.container`（含 `EnvManifest.container.image_digest`）、`EnvManifest.packages`、`EnvManifest.assets`、`EnvManifest.gpu`、`EnvManifest.checks`、`EnvManifest.duration_seconds` 全部必填字段
+- [x] T046 [US3] 实现 `status` 子命令 `src/lingbot_env/status.py`：读取最近一次 manifest，输出摘要；无记录时退出码 1
+- [x] T047 [US3] 在清单中记录资产许可证 `src/lingbot_env/manifest.py`：标注 CC BY-NC 4.0 与 DINOv3/FAIR 非商用组件（FR-018）
+- [x] T048 [US3] 在 `verify` 中实现替换检测 `src/lingbot_env/readiness.py`：资产树摘要与 `LockedAsset.tree_digest` 不一致时输出失败项与 `ReadinessCheck.remediation`
+- [x] T049 [US3] 运行 `tests/contract/test_manifest_schema.py`、`tests/integration/test_tamper_detection.py` 与 quickstart 场景 C/E，修复至通过
 
 **Checkpoint**: 三个故事独立可用，清单可审计。
 
@@ -138,12 +138,12 @@
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T050 [P] 完善 `README.md`：容器/镜像基线、依赖说明、一条命令快速开始、产物位置
-- [ ] T051 [P] 完善 `docs/models.md`：许可证与非商用提示、ModelScope 不可得例外登记模板
-- [ ] T052 [P] 补充边界用例 `tests/unit/test_edge_cases.py`：`exception_reason` 缺失、`revision` 为 `pending`、磁盘不足、并发锁冲突
-- [ ] T053 在容器内执行全量 `pytest tests/`，修复所有失败
-- [ ] T054 按 `quickstart.md` 场景 A–G 手动验证并记录结果
-- [ ] T055 对照章程五项原则做最终合规检查，并把结论写入 `README.md`（容器内执行、ModelScope 优先、可复现、测试先行、最小依赖、无密钥入库）
+- [x] T050 [P] 完善 `README.md`：容器/镜像基线、依赖说明、一条命令快速开始、产物位置
+- [x] T051 [P] 完善 `docs/models.md`：许可证与非商用提示、ModelScope 不可得例外登记模板
+- [x] T052 [P] 补充边界用例 `tests/unit/test_edge_cases.py`：`exception_reason` 缺失、`revision` 为 `pending`、磁盘不足、并发锁冲突
+- [x] T053 在容器内执行全量 `pytest tests/`，修复所有失败
+- [x] T054 按 `quickstart.md` 场景 A–G 手动验证并记录结果
+- [x] T055 对照章程五项原则做最终合规检查，并把结论写入 `README.md`（容器内执行、ModelScope 优先、可复现、测试先行、最小依赖、无密钥入库）
 
 ---
 
@@ -224,3 +224,4 @@ Task: "实现 src/lingbot_env/packaging.py"
 - 本地模型缓存由宿主入口复制，容器不重启
 - 已知风险：`flashinfer-python 0.7.6` 对 sm_120（RTX 5060）的内核支持未实测；若 `import flashinfer` 失败，按预检/就绪检查失败处理并在 `docs/models.md` 记录
 - 提交按任务或逻辑组进行；任务完成后勾选复选框
+- T054 实跑 quickstart A/B/C；D/E/G 由自动化测试覆盖；F 因模型公开、无需令牌而不适用

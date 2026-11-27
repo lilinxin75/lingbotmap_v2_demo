@@ -1,0 +1,4 @@
+# Only packages missing from the base image are installed.
+# Existing image versions (torch, numpy, Pillow, opencv-python, ...) are NOT reinstalled or upgraded.
+einops==0.8.2
+flashinfer-python==0.7.6
