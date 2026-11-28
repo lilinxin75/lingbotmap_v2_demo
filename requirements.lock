@@ -3,6 +3,8 @@
 # Top-level:
 einops==0.8.2
 flashinfer-python==0.7.6
+# Test-only dependency (base image does not provide pytest)
+pytest==8.4.2
 # Resolved transitive dependencies of flashinfer-python (locked for reproducibility):
 apache-tvm-ffi==0.1.16
 cuda-bindings==13.5.0

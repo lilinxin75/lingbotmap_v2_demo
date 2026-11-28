@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-27T16:58:27Z",
+  "generated_at": "2026-11-28T03:11:27Z",
   "container_image_digest": "sha256:5b06378be6c002cec88aceaf6b5eabb3f9f06770bc35367381ae9e6cdecb1a1a",
   "entries": {
     "lingbot-map-code": {
@@ -9,15 +9,15 @@
       "tree_digest": "sha256:a15ec98c38f98764dbcde0532036c1f1de05b6b204e4338e879dfcbebd8e4afe",
       "file_count": 112,
       "total_bytes": 40521300,
-      "fetched_at": "2026-11-27T16:58:23Z"
+      "fetched_at": "2026-11-28T03:11:21Z"
     },
     "lingbot-map-v2-base-streaming": {
       "source_type": "modelscope",
       "resolved_revision": "984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d",
-      "tree_digest": "sha256:a2ae94889f28a104ece29f879cf074951a4ae353a9a858669bc97d749eb5092c",
-      "file_count": 8,
-      "total_bytes": 4627682806,
-      "fetched_at": "2026-11-27T16:58:27Z"
+      "tree_digest": "sha256:f222c1147395e32ca6268325ea69050f9d9ddf7fcbd21018856baeb5a98637bc",
+      "file_count": 9,
+      "total_bytes": 4627684930,
+      "fetched_at": "2026-11-28T03:11:27Z"
     }
   }
 }

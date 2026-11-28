@@ -3,6 +3,7 @@ third_party/
 data/
 results/
 .venv/
+.cache/
 __pycache__/
 *.pyc
 .pytest_cache/
