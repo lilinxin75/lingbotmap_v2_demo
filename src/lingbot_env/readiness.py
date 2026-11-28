@@ -8,11 +8,16 @@ from pathlib import Path
 
 from .config import EnvironmentConfig
 from .errors import LingbotError
-from .integrity import parse_sha256sums, sha256_file, verify_upstream_checksums
+from .integrity import (
+    parse_sha256sums,
+    sha256_file,
+    tree_digest,
+    verify_upstream_checksums,
+)
 from .inventory import AssetInventory, AssetEntry
 from .manifest import ReadinessCheck
 from .packaging import _venv_python
-from .preflight import gpu_info
+from .preflight import _writable, gpu_info
 
 
 def _python(config: EnvironmentConfig) -> Path:
@@ -39,6 +44,18 @@ def _import_check(python: Path, module: str, extra_path: Path | None = None) -> 
     return False, detail[-1] if detail else f"退出码 {proc.returncode}"
 
 
+def _readable(path: Path) -> tuple[bool, str]:
+    try:
+        if path.is_dir():
+            next(iter(path.iterdir()), None)
+        else:
+            with path.open("rb") as handle:
+                handle.read(1)
+        return True, "可读"
+    except OSError as exc:
+        return False, str(exc)
+
+
 def _check_model_checksum(entry: AssetEntry, target: Path) -> ReadinessCheck:
     try:
         sums = target / "SHA256SUMS"
@@ -61,16 +78,22 @@ def _check_model_checksum(entry: AssetEntry, target: Path) -> ReadinessCheck:
                     "删除该资产后重新获取",
                 )
             return ReadinessCheck(
-                f"model.{entry.id}", "模型文件校验通过", "pass", "SHA-256 一致", f"{len(results)} 个文件"
+                f"{entry.kind}.{entry.id}", "资产校验通过", "pass", "SHA-256 一致", f"{len(results)} 个文件"
             )
-        if entry.checksum and target.is_file():
-            ok = sha256_file(target) == entry.checksum["value"]
+        if entry.checksum:
+            if target.is_file():
+                actual = sha256_file(target)
+            elif target.is_dir():
+                actual = tree_digest(target)[len("sha256:") :]
+            else:
+                actual = None
+            ok = actual == entry.checksum["value"]
             return ReadinessCheck(
-                f"model.{entry.id}",
-                "模型文件校验通过",
+                f"{entry.kind}.{entry.id}",
+                "资产校验通过",
                 "pass" if ok else "fail",
                 entry.checksum["value"],
-                "一致" if ok else "不一致",
+                "一致" if ok else (actual or "不存在"),
                 None if ok else "删除后重新获取",
             )
         raise LingbotError(
@@ -81,8 +104,8 @@ def _check_model_checksum(entry: AssetEntry, target: Path) -> ReadinessCheck:
         )
     except LingbotError as exc:
         return ReadinessCheck(
-            f"model.{entry.id}",
-            "模型文件校验通过",
+            f"{entry.kind}.{entry.id}",
+            "资产校验通过",
             "fail",
             exc.failure.expected,
             exc.failure.actual,
@@ -97,6 +120,19 @@ def run_readiness(
 ) -> list[ReadinessCheck]:
     checks: list[ReadinessCheck] = []
     python = _python(config)
+
+    for key in ("models", "third_party", "data", "results"):
+        ok, detail = _writable(config.paths[key])
+        checks.append(
+            ReadinessCheck(
+                f"mount.{key}",
+                f"{key} 目录可写",
+                "pass" if ok else "fail",
+                "可写",
+                detail,
+                None if ok else f"检查挂载与权限: {config.paths[key]}",
+            )
+        )
 
     for module in ("einops", "flashinfer"):
         ok, detail = _import_check(python, module)
@@ -152,13 +188,41 @@ def run_readiness(
     )
 
     for entry in inventory.assets:
+        if entry.kind != "dataset":
+            continue
+        target = config.target(entry.target)
+        if not target.exists():
+            checks.append(
+                ReadinessCheck(
+                    f"dataset.{entry.id}.readable",
+                    "数据资产存在且可读",
+                    "skip" if entry.optional else "fail",
+                    str(target),
+                    "不存在",
+                    None if entry.optional else "执行 prepare 获取该资产",
+                )
+            )
+            continue
+        ok, detail = _readable(target)
+        checks.append(
+            ReadinessCheck(
+                f"dataset.{entry.id}.readable",
+                "数据资产可读",
+                "pass" if ok else "fail",
+                "可读",
+                detail,
+                None if ok else f"检查权限: {target}",
+            )
+        )
+
+    for entry in inventory.assets:
         if entry.kind not in {"model", "dataset"}:
             continue
         target = config.target(entry.target)
         if not target.exists():
             checks.append(
                 ReadinessCheck(
-                    f"model.{entry.id}",
+                    f"{entry.kind}.{entry.id}",
                     "资产已就绪",
                     "skip" if entry.optional else "fail",
                     str(target),

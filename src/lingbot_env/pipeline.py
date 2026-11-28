@@ -25,7 +25,14 @@ from .integrity import (
 )
 from .inventory import AssetEntry, AssetInventory
 from .locking import RunLock
-from .manifest import ReadinessCheck, RunManifest, new_run_id, utc_now, write_manifest
+from .manifest import (
+    ReadinessCheck,
+    RunManifest,
+    new_run_id,
+    project_git_commit,
+    utc_now,
+    write_manifest,
+)
 from .packaging import dependency_checks, ensure_dependencies
 from .preflight import gpu_info, run_preflight
 from .readiness import run_readiness
@@ -62,6 +69,18 @@ def _first_failure(checks: Iterable[ReadinessCheck]) -> ReadinessCheck | None:
     return None
 
 
+def _extend_checks(
+    manifest: RunManifest, checks: Iterable[ReadinessCheck]
+) -> None:
+    """Record checks once; readiness re-validates some preflight probes."""
+    seen = {entry["id"] for entry in manifest.checks}
+    for check in checks:
+        if check.id in seen:
+            continue
+        manifest.checks.append(check.as_dict())
+        seen.add(check.id)
+
+
 def _raise_for(check: ReadinessCheck) -> None:
     raise LingbotError(
         check.id,
@@ -94,27 +113,32 @@ def _verify_asset_content(entry: AssetEntry, target: Path) -> None:
         return
 
     if entry.checksum:
-        if not target.is_file():
+        if target.is_file():
+            actual = sha256_file(target)
+        elif target.is_dir():
+            actual = tree_digest(target)[len("sha256:") :]
+        else:
             raise LingbotError(
                 f"integrity:{entry.id}",
-                "存在可校验的单文件资产或 SHA256SUMS",
-                f"{target} 是目录且没有 SHA256SUMS",
-                "补充上游校验文件，或把 checksum 指向单文件资产",
+                "存在可校验的文件或目录",
+                f"{target} 不存在",
+                "先执行 prepare 获取该资产",
             )
-        if sha256_file(target) != entry.checksum["value"]:
+        if actual != entry.checksum["value"]:
             raise LingbotError(
                 f"integrity:{entry.id}",
                 entry.checksum["value"],
-                sha256_file(target),
+                actual,
                 "删除该资产后重新执行 prepare",
             )
 
 
 def _local_content_ok(entry: AssetEntry, target: Path) -> bool:
-    if entry.source.type == "git":
-        return source_marker_ok(target, entry.source.revision) or (
-            git_head(target) == entry.source.revision
-        )
+    if entry.source.type == "git" and not (
+        source_marker_ok(target, entry.source.revision)
+        or git_head(target) == entry.source.revision
+    ):
+        return False
     try:
         _verify_asset_content(entry, target)
         return True
@@ -131,6 +155,9 @@ def _base_manifest(config: EnvironmentConfig, run_id: str, offline: bool) -> Run
         run_id=run_id,
         mode="offline" if offline else "online",
         started_at=utc_now(),
+        git_commit=project_git_commit(config.config_path),
+        config_digest=config.config_digest,
+        seed=None,
         container={
             "name": config.container_name,
             "image_ref": config.container_image,
@@ -253,7 +280,7 @@ def prepare(
                 _raise_for(failure)
 
             readiness = readiness_fn(config, inventory, offline=options.offline)
-            manifest.checks.extend(c.as_dict() for c in readiness)
+            _extend_checks(manifest, readiness)
             failure = _first_failure(readiness)
             if failure:
                 _raise_for(failure)
@@ -385,7 +412,7 @@ def verify(
             _raise_for(failure)
 
         readiness = readiness_fn(config, inventory, offline=True)
-        manifest.checks.extend(c.as_dict() for c in readiness)
+        _extend_checks(manifest, readiness)
         failure = _first_failure(readiness)
         if failure:
             _raise_for(failure)

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from lingbot_env.integrity import tree_digest
 from lingbot_env.manifest import ReadinessCheck
 
 
@@ -57,6 +58,10 @@ def url_asset(asset_id: str, source: Path, target: str = "data/sample") -> dict:
         "name": asset_id,
         "source": {"type": "url", "location": f"file://{source}", "revision": "v1"},
         "target": target,
+        "checksum": {
+            "algo": "sha256",
+            "value": tree_digest(source)[len("sha256:") :],
+        },
         "license": "MIT",
     }
 

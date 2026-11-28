@@ -9,6 +9,9 @@
 |---|---|---|---|
 | LingBot Map V2 inference code | https://github.com/Robbyant/lingbot-map-v2 | `078b54485830c74ab1d3797667073e3e8353f3b9` | CC BY-NC 4.0 |
 
+- 校验值（目录树 SHA-256）：`a15ec98c38f98764dbcde0532036c1f1de05b6b204e4338e879dfcbebd8e4afe`；
+  `prepare` 获取代码后按 `tree_digest` 校验。
+
 ## 模型
 
 | 名称 | ModelScope ID | 固定版本 | 大小 | 许可证 |

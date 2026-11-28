@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -28,6 +29,8 @@ class EnvironmentConfig:
     container_image: str
     container_image_digest: str
     workspace: Path
+    config_path: Path
+    config_digest: str
     paths: dict[str, Path]
     required_packages: list[PackageExpectation]
     min_free_disk_gb: float
@@ -48,9 +51,10 @@ def _require(mapping: dict[str, Any], key: str, where: str) -> Any:
 
 
 def load_environment_config(path: str | Path) -> EnvironmentConfig:
-    path = Path(path)
+    path = Path(path).expanduser().resolve()
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        raw = yaml.safe_load(text)
     except FileNotFoundError as exc:
         raise ConfigError(f"配置文件不存在: {path}") from exc
     except yaml.YAMLError as exc:
@@ -92,6 +96,8 @@ def load_environment_config(path: str | Path) -> EnvironmentConfig:
         container_image=image,
         container_image_digest=image_digest,
         workspace=workspace,
+        config_path=path,
+        config_digest="sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest(),
         paths=paths,
         required_packages=packages,
         min_free_disk_gb=float(_require(resources, "min_free_disk_gb", "resources")),

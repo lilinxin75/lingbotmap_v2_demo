@@ -98,6 +98,9 @@
 | `started_at` / `finished_at` | string | ISO-8601 UTC |
 | `mode` | enum `online`/`offline` | 本次模式 |
 | `result` | enum `success`/`failed` | 总体结果 |
+| `git_commit` | string | 当前仓库 commit（无法解析时为 `unknown`） |
+| `config_digest` | string | `config/environment.yaml` 的 SHA-256（`sha256:` 前缀） |
+| `seed` | integer/string/null | 环境准备无随机过程，显式记录为 `null` |
 | `container` | object | `{name, image_ref, image_digest, workspace}` |
 | `packages` | list[object] | `{name, expected_min, actual, status}` |
 | `assets` | list[object] | `{id, kind, source_type, location, revision, license, tree_digest, status, error?}` |

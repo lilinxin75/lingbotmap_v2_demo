@@ -43,6 +43,15 @@ def test_model_allows_exception(workspace, tmp_path):
     assert inventory.assets[0].exception_reason
 
 
+def test_asset_without_checksum_rejected(workspace, tmp_path):
+    ws, _ = workspace
+    asset = url_asset("sample", make_source(tmp_path))
+    del asset["checksum"]
+    path = make_inventory(ws, [asset])
+    with pytest.raises(ConfigError):
+        load_inventory(path)
+
+
 def test_duplicate_ids_rejected(workspace, tmp_path):
     ws, _ = workspace
     source = make_source(tmp_path)

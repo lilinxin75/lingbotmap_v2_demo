@@ -225,3 +225,27 @@ Task: "实现 src/lingbot_env/packaging.py"
 - 已知风险：`flashinfer-python 0.7.6` 对 sm_120（RTX 5060）的内核支持未实测；若 `import flashinfer` 失败，按预检/就绪检查失败处理并在 `docs/models.md` 记录
 - 提交按任务或逻辑组进行；任务完成后勾选复选框
 - T054 实跑 quickstart A/B/C；D/E/G 由自动化测试覆盖；F 因模型公开、无需令牌而不适用
+
+---
+## Phase 7: Convergence
+- [ ] T056 [CRITICAL] 补齐可由仓库文件重建等价环境的镜像定义（Dockerfile/compose 与锁定依赖），或在 `plan.md` 的 Complexity Tracking 中登记镜像不可重建的例外并取得维护者批准 per Constitution I (contradicts)
+- [x] T057 [CRITICAL] 在环境 manifest 与 schema 中记录当前仓库 `git commit`、配置摘要与 `seed`（或显式说明不适用），并补充契约测试 per Constitution III (missing)
+- [ ] T058 [CRITICAL] 将 `config/environment.yaml` 的 `container.workspace` 与 quickstart、实际仓库根统一为 `/home/dev/workspace/lingbot_demo`，并增加防回归测试 per plan: container.workspace (contradicts)
+- [x] T059 [HIGH] 在 `run_readiness`（含 `verify --offline`）中加入挂载目录可写与数据资产可读检查，或让 `verify` 复用 preflight 的对应检查 per FR-013 (partial)
+- [x] T060 [HIGH] 为 `lingbot-map-code` 在 `assets/inventory.yaml` 登记可验证的 checksum（或等价的 git tree 校验值），并在 inventory schema/loader 中强制 FR-003 的校验值字段 per FR-003 (partial)
+- [ ] T061 [MEDIUM] 在 `run_preflight` 中显式检查 `git`、`modelscope` CLI 等外部工具存在，并给出可操作 remediation per FR-002 (partial)
+- [ ] T062 [MEDIUM] GitHub tarball 获取路径增加提交内容验证（或改用可验证的 git clone），不得仅依赖自写的 source marker per FR-004 (partial)
+- [ ] T063 [MEDIUM] 在 manifest 资产记录中显式列出 DINOv3、FAIR Noncommercial Research License 等非商用子许可，而不只记录 CC-BY-NC-4.0 per FR-018 (partial)
+- [ ] T064 [MEDIUM] 修正 `README.md` 的 GPU 基线（RTX 3090 24 GB）使其与 plan、quickstart、manifest 的实际 RTX 5060 记录一致 per plan: GPU baseline (contradicts)
+- [ ] T065 [MEDIUM] 在 `import_cache` 复制前后校验 SHA256SUMS，并改为 staging + 原子替换以支持中断续传，避免 `target.exists()` 跳过不完整副本 per FR-005 (partial)
+- [ ] T066 [MEDIUM] 为 `requirements.lock` 增加哈希并让安装使用 `--require-hashes`（或修正 plan 中“带哈希”的决策），同时扩展 `parse_requirements` per plan: requirements.lock hashes (contradicts)
+- [ ] T067 [MEDIUM] 让资源预检按 `assets/inventory.yaml` 的 `size_hint_gb` 与 `min_gpu_memory_mb` 汇总核算磁盘/显存需求 per plan: preflight asset accounting (partial)
+- [ ] T068 [MEDIUM] 将 ModelScope staging 目录按 revision 隔离或在 revision 变化时清空，并拒绝目标中的多余旧文件，防止版本混用 per FR-009 (partial)
+- [ ] T069 [LOW] 统一 quickstart 的启动方式：容器内直接执行 `bootstrap.sh` 会跳过宿主侧缓存导入；补充说明或让容器内入口也能完成缓存导入 per T024 (partial)
+- [ ] T070 [LOW] 审查并登记 `bootstrap.sh` 中未在 spec/plan 出现的 `FLASHINFER_WORKSPACE_BASE` 与仓库内 `.cache` 行为，说明必要性或移除 per Constitution V (unrequested)
+
+---
+## Phase 8: Convergence
+- [ ] T071 [CRITICAL] 在 `docker/docker-compose.yml` 与 `docker/.env` 中以 digest 固定镜像引用，并补齐 Dockerfile/build 定义或登记经批准的例外，使镜像可仅凭仓库文件重建 per Constitution I (contradicts)
+- [ ] T072 [MEDIUM] 移除 `docker/docker-compose.yml` 对宿主 `~/.cache/modelscope` 的直接挂载，或同步更新 spec/plan、`import_cache` 与 manifest 假设，消除“缓存容器内不可见、必须复制到 `models/`”的冲突 per spec: model cache assumption (contradicts)
+- [ ] T073 [MEDIUM] 审查并登记 compose 中未在 spec/plan 出现的 `privileged`、`network_mode: host`、`docker.sock`、`/etc/shadow`、`/etc/ssh`、`restart: always` 等设置，删除不必要项或说明理由，并把 determinism 注释的“宪法 V”改为宪法 III per Constitution V (unrequested)

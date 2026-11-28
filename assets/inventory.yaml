@@ -12,6 +12,9 @@ assets:
       location: https://github.com/Robbyant/lingbot-map-v2
       revision: 078b54485830c74ab1d3797667073e3e8353f3b9
     target: third_party/lingbot-map-v2
+    checksum:
+      algo: sha256
+      value: a15ec98c38f98764dbcde0532036c1f1de05b6b204e4338e879dfcbebd8e4afe
     license: CC-BY-NC-4.0
     size_hint_gb: 0.05
 

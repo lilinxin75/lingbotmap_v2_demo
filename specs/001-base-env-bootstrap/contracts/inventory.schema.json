@@ -25,7 +25,7 @@
     "asset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "name", "source", "target", "license"],
+      "required": ["id", "kind", "name", "source", "target", "checksum", "license"],
       "properties": {
         "id": {
           "type": "string",

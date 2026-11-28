@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,6 +28,27 @@ def new_run_id(now: float | None = None) -> str:
 
 def utc_now(now: float | None = None) -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
+
+
+def project_git_commit(start: str | Path) -> str:
+    """Resolve the commit of the repository containing *start*, or "unknown"."""
+    candidate = Path(start).expanduser().resolve()
+    if candidate.is_file():
+        candidate = candidate.parent
+    for root in (candidate, *candidate.parents):
+        if (root / ".git").exists():
+            try:
+                proc = subprocess.run(
+                    ["git", "-C", str(root), "rev-parse", "HEAD"],
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                return "unknown"
+            commit = proc.stdout.strip()
+            return commit if proc.returncode == 0 and commit else "unknown"
+    return "unknown"
 
 
 @dataclass
@@ -58,6 +80,9 @@ class RunManifest:
     started_at: str
     finished_at: str = ""
     result: str = "failed"
+    git_commit: str = "unknown"
+    config_digest: str = "unknown"
+    seed: int | str | None = None
     container: dict[str, str] = field(default_factory=dict)
     packages: list[dict[str, Any]] = field(default_factory=list)
     assets: list[dict[str, Any]] = field(default_factory=list)
@@ -81,6 +106,9 @@ class RunManifest:
             "finished_at": self.finished_at or self.started_at,
             "mode": self.mode,
             "result": self.result,
+            "git_commit": self.git_commit,
+            "config_digest": self.config_digest,
+            "seed": self.seed,
             "container": self.container,
             "packages": self.packages,
             "assets": self.assets,

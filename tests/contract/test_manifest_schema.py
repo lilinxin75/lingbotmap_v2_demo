@@ -24,8 +24,11 @@ def test_success_manifest_matches_schema(tmp_path, fake_preflight, fake_readines
     document = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     validate_manifest(document)
     assert set(
-        ["run_id", "started_at", "finished_at", "mode", "result", "container", "packages", "assets", "gpu", "checks", "duration_seconds"]
+        ["run_id", "started_at", "finished_at", "mode", "result", "git_commit", "config_digest", "seed", "container", "packages", "assets", "gpu", "checks", "duration_seconds"]
     ) <= set(document)
+    assert document["git_commit"] == "unknown" or len(document["git_commit"]) >= 7
+    assert document["config_digest"].startswith("sha256:")
+    assert document["seed"] is None
 
 
 def test_invalid_result_is_rejected():
@@ -36,6 +39,9 @@ def test_invalid_result_is_rejected():
         "finished_at": "2026-11-27T00:00:01Z",
         "mode": "online",
         "result": "weird",
+        "git_commit": "unknown",
+        "config_digest": "sha256:" + "a" * 64,
+        "seed": None,
         "container": {
             "name": "c",
             "image_ref": "i",

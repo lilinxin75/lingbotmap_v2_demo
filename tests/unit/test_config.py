@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+
 import pytest
 import yaml
 
@@ -13,6 +15,10 @@ def test_loads_valid_config(workspace):
     assert config.container_name == "cuda12_8_torch_2_9_1_core_dev"
     assert config.paths["models"] == ws / "models"
     assert config.required_packages[0].name == "pytest"
+    assert config.config_path == path.resolve()
+    assert config.config_digest == (
+        "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    )
 
 
 def test_missing_field_raises(workspace):

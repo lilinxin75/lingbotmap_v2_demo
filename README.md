@@ -66,6 +66,11 @@
 - 只补缺失依赖：`einops`、`flashinfer-python`、`pytest`（仅测试用）安装到 `.venv`
   （`--system-site-packages`）。
 - 不可变版本：代码与模型均使用提交号，不使用分支名。
+- 资产校验：清单每项登记 `checksum`；代码按目录树 SHA-256 校验，模型按上游
+  `SHA256SUMS` 校验。
+- 就绪检查：`verify` 覆盖依赖导入、GPU、资产校验、挂载目录可写与数据资产可读。
+- 可追溯：环境清单记录镜像 digest、仓库 commit、配置摘要、资产 revision、依赖版本与 GPU 信息；
+  环境准备无随机过程，`seed` 显式记录为 `null`。
 
 ## 已知风险
 
