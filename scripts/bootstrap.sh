@@ -8,7 +8,25 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTAINER="${LINGBOT_CONTAINER:-cuda12_8_torch_2_9_1_core_dev}"
-CACHE="${LINGBOT_MODEL_CACHE:-$HOME/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2}"
+
+# ModelScope has used two cache layouts across versions; accept whichever exists.
+default_cache() {
+  local c
+  for c in \
+    "$HOME/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2" \
+    "$HOME/.cache/modelscope/models/Robbyant--lingbot-map-v2/snapshots/master"; do
+    [ -d "$c" ] && { printf '%s' "$c"; return; }
+  done
+  printf '%s' "$HOME/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2"
+}
+
+CACHE="${LINGBOT_MODEL_CACHE:-$(default_cache)}"
+
+# FlashInfer puts its JIT cache under $FLASHINFER_WORKSPACE_BASE/.cache/flashinfer
+# (the FLASHINFER_CACHE_DIR override only applies on Windows). The container's
+# /home/dev/.cache is root-owned, so point the base at the mounted workspace.
+export FLASHINFER_WORKSPACE_BASE="${FLASHINFER_WORKSPACE_BASE:-$ROOT}"
+mkdir -p "$ROOT/.cache"
 CACHE_TARGET="$ROOT/models/Robbyant/lingbot-map-v2"
 ARGS=("$@")
 CMD="${1:-prepare}"
@@ -61,6 +79,7 @@ ACTUAL_DIGEST="$(docker image inspect "$ACTUAL_IMAGE" --format '{{.Id}}' 2>/dev/
 
 docker exec \
   -e LINGBOT_IN_CONTAINER=1 \
+  -e "FLASHINFER_WORKSPACE_BASE=$FLASHINFER_WORKSPACE_BASE" \
   -e LINGBOT_IDENTITY_VERIFIED=1 \
   -e "LINGBOT_CONTAINER_NAME=$ACTUAL_NAME" \
   -e "LINGBOT_IMAGE_REF=$ACTUAL_IMAGE" \
