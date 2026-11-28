@@ -13,7 +13,7 @@
 | Python | 3.11（镜像自带 `/opt/conda`） |
 | PyTorch | 2.9.1+cu128（镜像自带，不重装） |
 | ModelScope | 1.34.0（镜像自带） |
-| GPU | 需 BF16 支持的 CUDA GPU（当前 RTX 5060 8 GB） |
+| GPU | 需 BF16 支持的 CUDA GPU（当前 RTX 3090 24 GB） |
 | 工作区挂载 | 宿主 `~/workspace` ↔ 容器 `/home/dev/workspace` |
 
 ## 快速开始
@@ -42,7 +42,8 @@
 | 推理代码 | https://github.com/Robbyant/lingbot-map-v2 | `078b54485830c74ab1d3797667073e3e8353f3b9` |
 | 模型 | ModelScope `Robbyant/lingbot-map-v2` | `984dcffb664bcd6deabb61645ab9cbb4b0ef7b8d` |
 
-模型缓存位于宿主机 `~/.cache/modelscope/hub/models/Robbyant/lingbot-map-v2`；
+模型缓存位于宿主机 `~/.cache/modelscope/`（兼容旧版 `hub/models/Robbyant/lingbot-map-v2`
+与新版 `models/Robbyant--lingbot-map-v2/snapshots/master` 两种布局）；
 入口脚本在目标缺失时自动复制到 `models/Robbyant/lingbot-map-v2/`，不重启容器。
 许可证与合规提示见 [`docs/models.md`](docs/models.md)。
 
@@ -62,7 +63,8 @@
 - 容器内执行：宿主机只负责 `docker inspect/exec` 与缓存复制。
 - ModelScope 优先：模型与数据来自 ModelScope；例外登记见 `docs/models.md`。
 - 已有版本优先：镜像自带的 torch/numpy/opencv/Pillow 不重装、不升级。
-- 只补缺失依赖：`einops`、`flashinfer-python` 安装到 `.venv`（`--system-site-packages`）。
+- 只补缺失依赖：`einops`、`flashinfer-python`、`pytest`（仅测试用）安装到 `.venv`
+  （`--system-site-packages`）。
 - 不可变版本：代码与模型均使用提交号，不使用分支名。
 
 ## 已知风险
