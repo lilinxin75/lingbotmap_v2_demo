@@ -186,6 +186,7 @@ def prepare(
                             "source_type": entry.source.type,
                             "location": entry.source.location,
                             "revision": entry.source.revision,
+                            "license": entry.license,
                             "tree_digest": locked.tree_digest,
                             "status": "verified",
                         }
@@ -202,6 +203,7 @@ def prepare(
                             "source_type": entry.source.type,
                             "location": entry.source.location,
                             "revision": entry.source.revision,
+                            "license": entry.license,
                             "tree_digest": locked_asset.tree_digest,
                             "status": "verified",
                         }
@@ -227,6 +229,7 @@ def prepare(
                         "source_type": entry.source.type,
                         "location": entry.source.location,
                         "revision": entry.source.revision,
+                            "license": entry.license,
                         "tree_digest": locked_asset.tree_digest,
                         "status": "verified",
                     }
@@ -316,6 +319,7 @@ def verify(
                         "source_type": entry.source.type,
                         "location": entry.source.location,
                         "revision": entry.source.revision,
+                            "license": entry.license,
                         "status": "failed" if not entry.optional else "skipped",
                     }
                 )
@@ -340,6 +344,7 @@ def verify(
                         "source_type": entry.source.type,
                         "location": entry.source.location,
                         "revision": entry.source.revision,
+                            "license": entry.license,
                         "tree_digest": actual,
                         "status": "failed",
                     }
@@ -361,6 +366,7 @@ def verify(
                     "source_type": entry.source.type,
                     "location": entry.source.location,
                     "revision": entry.source.revision,
+                            "license": entry.license,
                     "tree_digest": actual,
                     "status": "verified",
                 }

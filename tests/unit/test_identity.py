@@ -36,6 +36,27 @@ def test_identity_match(workspace, tmp_path):
     assert info["image_digest"].startswith("sha256:")
 
 
+def test_identity_digest_mismatch_fails(workspace):
+    if not Path("/.dockerenv").exists():
+        pytest.skip("not running inside a container")
+    ws, config_path = workspace
+    config = load_environment_config(config_path)
+
+    def runner(command):
+        if command[:2] == ["docker", "inspect"]:
+            fmt = command[command.index("--format") + 1]
+            if fmt == "{{.Name}}":
+                return _completed(command, "/" + config.container_name)
+            return _completed(command, config.container_image)
+        if command[:3] == ["docker", "image", "inspect"]:
+            return _completed(command, "sha256:" + "b" * 64)
+        return _completed(command, "")
+
+    with pytest.raises(LingbotError) as excinfo:
+        verify_container(config, runner=runner)
+    assert "digest" in excinfo.value.failure.expected
+
+
 def test_identity_mismatch_fails_closed(workspace):
     if not Path("/.dockerenv").exists():
         pytest.skip("not running inside a container")

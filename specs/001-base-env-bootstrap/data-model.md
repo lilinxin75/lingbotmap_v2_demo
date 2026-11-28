@@ -11,6 +11,7 @@
 | `schema_version` | string (`"1"`) | 是 | 配置格式版本 | — |
 | `container.name` | string | 是 | 期望容器名，`cuda12_8_torch_2_9_1_core_dev` | FR-001 |
 | `container.image` | string | 是 | 期望镜像引用（含 tag） | FR-001 |
+| `container.image_digest` | string (`^sha256:[0-9a-f]{64}$`) | 是 | 期望镜像 digest，身份核验强制比对（章程原则 III） | FR-001 |
 | `container.workspace` | string | 是 | 容器内项目根路径 | FR-002 |
 | `paths.models` | string | 是 | 模型缓存根（挂载目录内） | FR-005 |
 | `paths.third_party` | string | 是 | 上游代码根 | FR-004 |
@@ -82,8 +83,9 @@
 | `total_bytes` | integer | 总字节数 |
 | `fetched_at` | string | 获取完成时间 |
 
-**State**: 锁文件不存在时，首次 `prepare` 成功后创建；此后 `prepare` 只读。仅
-`refresh-lock` 可重写（research #5）。
+**State**: 锁文件不存在时，首次 `prepare` 成功后创建；此后 `prepare` 只对本次实际获取或更新
+的资产新增/替换条目，不改动已通过校验的条目。`refresh-lock` 用于在不重新获取的情况下手工
+重算全部或指定条目（research #5）。
 
 ## 4. EnvManifest（`results/environment/<run-id>/manifest.json`）
 
@@ -98,7 +100,7 @@
 | `result` | enum `success`/`failed` | 总体结果 |
 | `container` | object | `{name, image_ref, image_digest, workspace}` |
 | `packages` | list[object] | `{name, expected_min, actual, status}` |
-| `assets` | list[object] | `{id, kind, source_type, location, revision, tree_digest, status, error?}` |
+| `assets` | list[object] | `{id, kind, source_type, location, revision, license, tree_digest, status, error?}` |
 | `gpu` | object | `{name, driver_version, memory_total_mb, cuda_available}` |
 | `checks` | list[ReadinessCheck] | 见下 |
 | `failure` | object? | `{step, expected, actual, remediation}`（仅失败时） |

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ import yaml
 from .errors import ConfigError
 
 PATH_KEYS = ("models", "third_party", "data", "results", "venv")
+DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,7 @@ class EnvironmentConfig:
     schema_version: str
     container_name: str
     container_image: str
+    container_image_digest: str
     workspace: Path
     paths: dict[str, Path]
     required_packages: list[PackageExpectation]
@@ -65,6 +68,9 @@ def load_environment_config(path: str | Path) -> EnvironmentConfig:
     image = str(_require(container, "image", "container"))
     if image.endswith(":latest") or ":" not in image.rsplit("/", 1)[-1]:
         raise ConfigError("container.image 必须带明确 tag，禁止 latest 或缺省 tag")
+    image_digest = str(_require(container, "image_digest", "container")).lower()
+    if not DIGEST_RE.match(image_digest):
+        raise ConfigError("container.image_digest 必须是 sha256:<64 位十六进制>（章程要求的不可变镜像引用）")
 
     paths: dict[str, Path] = {}
     for key in PATH_KEYS:
@@ -84,6 +90,7 @@ def load_environment_config(path: str | Path) -> EnvironmentConfig:
         schema_version=schema_version,
         container_name=str(_require(container, "name", "container")),
         container_image=image,
+        container_image_digest=image_digest,
         workspace=workspace,
         paths=paths,
         required_packages=packages,

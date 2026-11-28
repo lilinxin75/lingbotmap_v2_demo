@@ -3,6 +3,7 @@ schema_version: "1"
 container:
   name: cuda12_8_torch_2_9_1_core_dev
   image: registry.gitlab.ultirobotics.com/docker/ros2/2.9.1_cuda12.8_cudnn9:260209
+  image_digest: sha256:5b06378be6c002cec88aceaf6b5eabb3f9f06770bc35367381ae9e6cdecb1a1a
   workspace: /home/dev/workspace/lingbot_demo
 
 paths:

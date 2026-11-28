@@ -9,6 +9,7 @@
 |---|---|
 | 容器 | `cuda12_8_torch_2_9_1_core_dev` |
 | 镜像 | `registry.gitlab.ultirobotics.com/docker/ros2/2.9.1_cuda12.8_cudnn9:260209` |
+| 镜像 digest | `sha256:5b06378be6c002cec88aceaf6b5eabb3f9f06770bc35367381ae9e6cdecb1a1a`（身份核验强制比对） |
 | Python | 3.11（镜像自带 `/opt/conda`） |
 | PyTorch | 2.9.1+cu128（镜像自带，不重装） |
 | ModelScope | 1.34.0（镜像自带） |

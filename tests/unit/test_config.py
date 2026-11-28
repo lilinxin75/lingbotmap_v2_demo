@@ -33,6 +33,15 @@ def test_latest_tag_rejected(workspace):
         load_environment_config(path)
 
 
+def test_invalid_digest_rejected(workspace):
+    ws, path = workspace
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document["container"]["image_digest"] = "deadbeef"
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    with pytest.raises(ConfigError):
+        load_environment_config(path)
+
+
 def test_path_escape_rejected(workspace):
     ws, path = workspace
     document = yaml.safe_load(path.read_text(encoding="utf-8"))

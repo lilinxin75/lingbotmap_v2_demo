@@ -221,6 +221,8 @@ def fetch_modelscope(entry: AssetEntry, target: Path, offline: bool) -> None:
             "联网执行 prepare，或先复制本地缓存到目标目录",
         )
     target.parent.mkdir(parents=True, exist_ok=True)
+    staging = target.parent / f".{entry.id}.staging"
+    staging.mkdir(parents=True, exist_ok=True)
     flag = "--dataset" if entry.kind == "dataset" else "--model"
     command = [
         "modelscope",
@@ -230,18 +232,25 @@ def fetch_modelscope(entry: AssetEntry, target: Path, offline: bool) -> None:
         "--revision",
         entry.source.revision,
         "--local_dir",
-        str(target),
+        str(staging),
     ]
     for pattern in entry.source.subset:
         command.extend(["--include", pattern])
-    _run(command, f"fetch:{entry.id}", "确认 ModelScope 可访问、token 有效且 revision 存在")
-    if not any(target.iterdir()):
+    _run(
+        command,
+        f"fetch:{entry.id}",
+        "确认 ModelScope 可访问、token 有效且 revision 存在（staging 目录会保留以支持续传）",
+    )
+    if not any(staging.iterdir()):
         raise LingbotError(
             f"fetch:{entry.id}",
             "下载目录非空",
-            f"{target} 为空",
+            f"{staging} 为空",
             "检查 ModelScope 返回内容与 --include 规则",
         )
+    if target.exists():
+        shutil.rmtree(target)
+    os.replace(staging, target)
 
 
 def fetch_url(entry: AssetEntry, target: Path) -> None:

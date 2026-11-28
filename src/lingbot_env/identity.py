@@ -26,7 +26,7 @@ def _normalise_image(reference: str) -> str:
     return reference
 
 
-def _assert_matches(config: EnvironmentConfig, actual_name: str, actual_image: str) -> None:
+def _assert_matches(config: EnvironmentConfig, actual_name: str, actual_image: str, actual_digest: str) -> None:
     if actual_name != config.container_name:
         raise LingbotError(
             "identity",
@@ -40,6 +40,13 @@ def _assert_matches(config: EnvironmentConfig, actual_name: str, actual_image: s
             f"镜像 {config.container_image}",
             f"实际镜像 {actual_image or '<unknown>'}",
             "使用 config/environment.yaml 声明的镜像重建容器",
+        )
+    if actual_digest.lower() != config.container_image_digest.lower():
+        raise LingbotError(
+            "identity",
+            f"镜像 digest {config.container_image_digest}",
+            f"实际 digest {actual_digest or '<unknown>'}",
+            "镜像已被重新构建或打 tag；请核对后更新 config/environment.yaml 的 container.image_digest",
         )
 
 
@@ -69,7 +76,7 @@ def verify_container(
         actual_name = environ.get("LINGBOT_CONTAINER_NAME", "")
         actual_image = environ.get("LINGBOT_IMAGE_REF", "")
         digest = environ.get("LINGBOT_IMAGE_DIGEST", "") or "unknown"
-        _assert_matches(config, actual_name, actual_image)
+        _assert_matches(config, actual_name, actual_image, digest)
         return {
             "name": actual_name,
             "image_ref": actual_image,
@@ -99,23 +106,9 @@ def verify_container(
 
     actual_name = name_proc.stdout.strip().lstrip("/")
     actual_image = image_proc.stdout.strip()
-    if actual_name != config.container_name:
-        raise LingbotError(
-            "identity",
-            f"容器名 {config.container_name}",
-            f"实际容器名 {actual_name or '<unknown>'}",
-            "通过 scripts/bootstrap.sh 使用 LINGBOT_CONTAINER 指定正确容器",
-        )
-    if _normalise_image(actual_image) != _normalise_image(config.container_image):
-        raise LingbotError(
-            "identity",
-            f"镜像 {config.container_image}",
-            f"实际镜像 {actual_image or '<unknown>'}",
-            "使用 config/environment.yaml 声明的镜像重建容器",
-        )
-
     digest_proc = runner(["docker", "image", "inspect", actual_image, "--format", "{{.Id}}"])
     digest = digest_proc.stdout.strip() if digest_proc.returncode == 0 else "unknown"
+    _assert_matches(config, actual_name, actual_image, digest or "unknown")
     return {
         "name": actual_name,
         "image_ref": actual_image,

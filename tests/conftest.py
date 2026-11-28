@@ -23,6 +23,7 @@ def make_workspace(tmp_path: Path, free_disk_gb: int = 1) -> tuple[Path, Path]:
         "container": {
             "name": "cuda12_8_torch_2_9_1_core_dev",
             "image": "registry.example.com/ros2:260209",
+            "image_digest": "sha256:" + "a" * 64,
             "workspace": str(workspace),
         },
         "paths": {

@@ -19,21 +19,56 @@
     "duration_seconds"
   ],
   "properties": {
-    "schema_version": { "const": "1" },
-    "run_id": { "type": "string", "pattern": "^[0-9]{8}T[0-9]{6}-[a-z0-9]{4}$" },
-    "started_at": { "type": "string", "format": "date-time" },
-    "finished_at": { "type": "string", "format": "date-time" },
-    "mode": { "enum": ["online", "offline"] },
-    "result": { "enum": ["success", "failed"] },
+    "schema_version": {
+      "const": "1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}-[a-z0-9]{4}$"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "enum": [
+        "online",
+        "offline"
+      ]
+    },
+    "result": {
+      "enum": [
+        "success",
+        "failed"
+      ]
+    },
     "container": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "image_ref", "image_digest", "workspace"],
+      "required": [
+        "name",
+        "image_ref",
+        "image_digest",
+        "workspace"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "image_ref": { "type": "string" },
-        "image_digest": { "type": "string", "pattern": "^(sha256:[0-9a-f]{64}|unknown)$" },
-        "workspace": { "type": "string" }
+        "name": {
+          "type": "string"
+        },
+        "image_ref": {
+          "type": "string"
+        },
+        "image_digest": {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64}|unknown)$"
+        },
+        "workspace": {
+          "type": "string"
+        }
       }
     },
     "packages": {
@@ -41,12 +76,31 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "expected_min", "actual", "status"],
+        "required": [
+          "name",
+          "expected_min",
+          "actual",
+          "status"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "expected_min": { "type": "string" },
-          "actual": { "type": ["string", "null"] },
-          "status": { "enum": ["pass", "fail"] }
+          "name": {
+            "type": "string"
+          },
+          "expected_min": {
+            "type": "string"
+          },
+          "actual": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
         }
       }
     },
@@ -55,28 +109,83 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "source_type", "location", "revision", "status"],
+        "required": [
+          "id",
+          "kind",
+          "source_type",
+          "location",
+          "revision",
+          "status",
+          "license"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "kind": { "enum": ["code", "model", "dataset", "other"] },
-          "source_type": { "enum": ["git", "modelscope", "url"] },
-          "location": { "type": "string" },
-          "revision": { "type": "string" },
-          "tree_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-          "status": { "enum": ["verified", "failed", "skipped"] },
-          "error": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "code",
+              "model",
+              "dataset",
+              "other"
+            ]
+          },
+          "source_type": {
+            "enum": [
+              "git",
+              "modelscope",
+              "url"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tree_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "failed",
+              "skipped"
+            ]
+          },
+          "error": {
+            "type": "string"
+          }
         }
       }
     },
     "gpu": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "driver_version", "memory_total_mb", "cuda_available"],
+      "required": [
+        "name",
+        "driver_version",
+        "memory_total_mb",
+        "cuda_available"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "driver_version": { "type": "string" },
-        "memory_total_mb": { "type": "integer" },
-        "cuda_available": { "type": "boolean" }
+        "name": {
+          "type": "string"
+        },
+        "driver_version": {
+          "type": "string"
+        },
+        "memory_total_mb": {
+          "type": "integer"
+        },
+        "cuda_available": {
+          "type": "boolean"
+        }
       }
     },
     "checks": {
@@ -84,50 +193,132 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "description", "status", "expected", "actual"],
+        "required": [
+          "id",
+          "description",
+          "status",
+          "expected",
+          "actual"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "description": { "type": "string" },
-          "status": { "enum": ["pass", "fail", "skip"] },
-          "expected": { "type": "string" },
-          "actual": { "type": "string" },
-          "remediation": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "skip"
+            ]
+          },
+          "expected": {
+            "type": "string"
+          },
+          "actual": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          }
         }
       }
     },
     "failure": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["step", "expected", "actual", "remediation"],
+      "required": [
+        "step",
+        "expected",
+        "actual",
+        "remediation"
+      ],
       "properties": {
-        "step": { "type": "string" },
-        "expected": { "type": "string" },
-        "actual": { "type": "string" },
-        "remediation": { "type": "string" }
+        "step": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "actual": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "string"
+        }
       }
     },
-    "duration_seconds": { "type": "number", "minimum": 0 }
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    }
   },
   "allOf": [
     {
-      "if": { "properties": { "result": { "const": "success" } }, "required": ["result"] },
+      "if": {
+        "properties": {
+          "result": {
+            "const": "success"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
       "then": {
         "properties": {
           "assets": {
             "type": "array",
-            "items": { "properties": { "status": { "enum": ["verified", "skipped"] } } }
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "skipped"
+                  ]
+                }
+              }
+            }
           },
           "checks": {
             "type": "array",
-            "items": { "properties": { "status": { "enum": ["pass", "skip"] } } }
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "pass",
+                    "skip"
+                  ]
+                }
+              }
+            }
           }
         },
-        "not": { "required": ["failure"] }
+        "not": {
+          "required": [
+            "failure"
+          ]
+        }
       }
     },
     {
-      "if": { "properties": { "result": { "const": "failed" } }, "required": ["result"] },
-      "then": { "required": ["failure"] }
+      "if": {
+        "properties": {
+          "result": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "required": [
+          "failure"
+        ]
+      }
     }
   ]
 }
